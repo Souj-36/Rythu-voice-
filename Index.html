@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rythu Voice - రైతు వాయిస్</title>
+<style>
+body{font-family:Arial;background:#e8f5e9;text-align:center;padding:20px}
+h1{color:#2e7d32;font-size:32px}
+.card{background:white;padding:20px;margin:15px;border-radius:15px;box-shadow:0 4px 10px rgba(0,0,0,0.1)}
+button{background:#2e7d32;color:white;border:none;padding:12px 20px;border-radius:10px;font-size:18px;margin:5px}
+</style>
+</head>
+<body>
+<h1>🌾 Rythu Voice</h1>
+<p><b>రైతుల కోసం వాయిస్ అసిస్టెంట్</b></p>
+<p>Voice tho mandi rates, weather, schemes telusukondi</p>
+
+<div class="card">
+<h2>🎤 Voice Assistant</h2>
+<p id="output">Nenu vinnanu ani ikkada vasthundi...</p>
+<button onclick="speak()">🎤 Matladandi</button>
+</div>
+
+<div class="card">
+<h2>🌾 Mandi Rates</h2>
+<p>Tomato - Rs 25 / kg</p>
+<p>Onion - Rs 20 / kg</p>
+<p>Paddy - Rs 2300 / Quintal</p>
+<button onclick="sayPrice()">Rate Vinandi</button>
+</div>
+
+<div class="card">
+<h2>🌦️ Weather - Vijayawada</h2>
+<p>Today: 32°C, Sunny, No Rain</p>
+<p>Tomorrow: Light Rain Chance</p>
+</div>
+
+<div class="card">
+<h2>🏛️ Schemes</h2>
+<p>1. PM Kisan - Rs 6000 / Year</p>
+<p>2. Rythu Bharosa - Rs 13500 / Year</p>
+<p>3. Free Crop Insurance</p>
+</div>
+
+<script>
+function speak(){
+  document.getElementById('output').innerText = "Namaste Rythu Garu! Meeku em kavali? Mandi rate, Weather, Scheme?";
+  let msg = new SpeechSynthesisUtterance("Namaste Rythu Garu, Meeku em kavali?");
+  msg.lang = 'te-IN';
+  speechSynthesis.speak(msg);
+}
+function sayPrice(){
+  let msg = new SpeechSynthesisUtterance("Tomato iruvai aidu rupayalu, Onion iruvai rupayalu");
+  msg.lang = 'te-IN';
+  speechSynthesis.speak(msg);
+}
+</script>
+</body>
+</html>
